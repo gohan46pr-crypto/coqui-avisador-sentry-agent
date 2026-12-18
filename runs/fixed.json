@@ -1,0 +1,309 @@
+{
+  "mode": "fixed",
+  "conversation_id": "coqui-fixed-eca26146",
+  "trace_id": "03b5dd1f7b774794a1e96935690b1e12",
+  "duration_ms": 2976.9,
+  "totals": {
+    "input_tokens": 3213,
+    "output_tokens": 160,
+    "chat_calls": 5,
+    "tool_calls": 5,
+    "tool_errors": 1,
+    "retries": 1
+  },
+  "usgs_fetches": 1,
+  "quakes_found": 5,
+  "alerts_found": 5,
+  "new_count": 10,
+  "brief": "🐸 El Coquí Avisador — resumen de Puerto Rico\n\n🌎 5 sismos M≥2.5 en 7 días. El mayor: M3.4 — 8 km N of Levittown, Puerto Rico (2026-12-16 21:00 UTC).\n   • M3.08 2 km SW of Fuig, Puerto Rico\n   • M2.94 7 km ESE of La Parguera, Puerto Rico\n   • M2.56 19 km S of Jobos, Puerto Rico\n⛈️ 5 alerta(s) NWS activa(s):\n   • Coastal Flood Advisory (Minor)\n   • High Surf Advisory (Minor)\n   • Rip Current Statement (Moderate)\n🆕 10 novedad(es) desde la última corrida.\nInfo oficial: USGS / NWS. Esto es informativo, no alerta temprana.",
+  "transcript": [
+    {
+      "role": "assistant",
+      "content": "I need the latest earthquakes for Puerto Rico.",
+      "tool_call": "fetch_usgs_quakes"
+    },
+    {
+      "role": "tool",
+      "tool": "fetch_usgs_quakes",
+      "content": "5 sismos resumidos"
+    },
+    {
+      "role": "assistant",
+      "content": "Quakes summarized. Now checking NWS alerts.",
+      "tool_call": "fetch_nws_alerts"
+    },
+    {
+      "role": "tool",
+      "tool": "fetch_nws_alerts",
+      "content": "⚠️ api.weather.gov did not respond within 10s (simulated) — reintentando…"
+    },
+    {
+      "role": "tool",
+      "tool": "fetch_nws_alerts",
+      "content": "✅ retry OK: 5 alerta(s)"
+    },
+    {
+      "role": "assistant",
+      "content": "Both feeds in. Deduping against yesterday's state.",
+      "tool_call": "dedupe_against_state"
+    },
+    {
+      "role": "tool",
+      "tool": "dedupe_against_state",
+      "content": "10 nuevos, 0 ya vistos"
+    },
+    {
+      "role": "assistant",
+      "content": "Only new items matter. Composing the brief.",
+      "tool_call": "compose_brief"
+    },
+    {
+      "role": "tool",
+      "tool": "compose_brief",
+      "content": "resumen compuesto"
+    },
+    {
+      "role": "assistant",
+      "content": "Brief delivered. ¡Coquí!",
+      "tool_call": null
+    }
+  ],
+  "spans": [
+    {
+      "id": "ab15de061700424b",
+      "parent_id": null,
+      "name": "invoke_agent CoquiAvisadorAgent",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "CoquiAvisadorAgent",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are El Coqu\\u00ed Avisador, a Puerto Rico hazard-watch agent. Check USGS earthquakes and NWS alerts, dedupe against state, and compose a short Spanish brief. Never claim early warning.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\u00bfTembl\\u00f3 en Puerto Rico? Revisa sismos USGS y alertas NWS y dame el resumen de hoy.\"}]}]",
+        "gen_ai.tool.definitions": "[{\"name\": \"fetch_usgs_quakes\", \"description\": \"USGS M>=2.5 quakes, PR box, 7 days\", \"parameters\": {\"days\": \"int\", \"min_magnitude\": \"float\"}}, {\"name\": \"fetch_nws_alerts\", \"description\": \"Active NWS alerts for Puerto Rico\", \"parameters\": {}}, {\"name\": \"dedupe_against_state\", \"description\": \"Split items into new vs already seen\", \"parameters\": {\"items\": \"list\"}}, {\"name\": \"compose_brief\", \"description\": \"Compose the Spanish morning brief\", \"parameters\": {\"quakes\": \"list\", \"alerts\": \"list\", \"new_count\": \"int\"}}]",
+        "coqui.mode": "fixed",
+        "gen_ai.usage.input_tokens": 3213,
+        "gen_ai.usage.output_tokens": 160,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\\ud83d\\udc38 El Coqu\\u00ed Avisador \\u2014 resumen de Puerto Rico\\n\\n\\ud83c\\udf0e 5 sismos M\\u22652.5 en 7 d\\u00edas. El mayor: M3.4 \\u2014 8 km N of Levittown, Puerto Rico (2026-12-16 21:00 UTC).\\n   \\u2022 M3.08 2 km SW of Fuig, Puerto Rico\\n   \\u2022 M2.94 7 km ESE of La Parguera, Puerto Rico\\n   \\u2022 M2.56 19 km S of Jobos, Puerto Rico\\n\\u26c8\\ufe0f 5 alerta(s) NWS activa(s):\\n   \\u2022 Coastal Flood Advisory (Minor)\\n   \\u2022 High Surf Advisory (Minor)\\n   \\u2022 Rip Current Statement (Moderate)\\n\\ud83c\\udd95 10 novedad(es) desde la \\u00faltima corrida.\\nInfo oficial: USGS / NWS. Esto es informativo, no alerta temprana.\"}]}]",
+        "coqui.chat_calls": 5,
+        "coqui.tool_calls": 5,
+        "coqui.tool_errors": 1,
+        "coqui.retries": 1,
+        "coqui.usgs_fetches": 1
+      },
+      "status": "ok",
+      "start_offset_ms": 0.0,
+      "duration_ms": 2976.83
+    },
+    {
+      "id": "a52060ccd7474fb8",
+      "parent_id": "ab15de061700424b",
+      "name": "chat coqui-planner-1",
+      "op": "gen_ai.chat",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "coqui-planner-1",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are El Coqu\\u00ed Avisador, a Puerto Rico hazard-watch agent. Check USGS earthquakes and NWS alerts, dedupe against state, and compose a short Spanish brief. Never claim early warning.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\u00bfTembl\\u00f3 en Puerto Rico? Revisa sismos USGS y alertas NWS y dame el resumen de hoy.\"}]}]",
+        "gen_ai.tool.definitions": "[{\"name\": \"fetch_usgs_quakes\", \"description\": \"USGS M>=2.5 quakes, PR box, 7 days\", \"parameters\": {\"days\": \"int\", \"min_magnitude\": \"float\"}}, {\"name\": \"fetch_nws_alerts\", \"description\": \"Active NWS alerts for Puerto Rico\", \"parameters\": {}}, {\"name\": \"dedupe_against_state\", \"description\": \"Split items into new vs already seen\", \"parameters\": {\"items\": \"list\"}}, {\"name\": \"compose_brief\", \"description\": \"Compose the Spanish morning brief\", \"parameters\": {\"quakes\": \"list\", \"alerts\": \"list\", \"new_count\": \"int\"}}]",
+        "gen_ai.response.id": "chatcmpl-376c5f720480",
+        "gen_ai.response.model": "coqui-planner-1",
+        "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+        "gen_ai.usage.input_tokens": 87,
+        "gen_ai.usage.output_tokens": 40,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\": \\\"tool_call\\\", \\\"tool\\\": \\\"fetch_usgs_quakes\\\", \\\"arguments\\\": {\\\"days\\\": 7, \\\"min_magnitude\\\": 2.5}, \\\"reasoning\\\": \\\"I need the latest earthquakes for Puerto Rico.\\\"}\"}]}]"
+      },
+      "status": "ok",
+      "start_offset_ms": 2.62,
+      "duration_ms": 50.57
+    },
+    {
+      "id": "5d334b5826264637",
+      "parent_id": "ab15de061700424b",
+      "name": "execute_tool fetch_usgs_quakes",
+      "op": "gen_ai.execute_tool",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_usgs_quakes",
+        "gen_ai.tool.description": "USGS M>=2.5 quakes, PR box, 7 days",
+        "gen_ai.tool.call.arguments": "{\"days\": 7, \"min_magnitude\": 2.5}",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.tool.call.result": "[{\"id\": \"pr71541758\", \"mag\": 3.08, \"place\": \"2 km SW of Fuig, Puerto Rico\", \"time_utc\": \"2026-12-18 07:34 UTC\", \"tsunami\": false, \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541758\"}, {\"id\": \"pr71541748\", \"mag\": 2.94, \"place\": \"7 km ESE of La Parguera, Puerto Rico\", \"time_utc\": \"2026-12-18 05:01 UTC\", \"tsunami\": false, \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541748\"}, {\"id\": \"pr71541718\", \"mag\": 2.56, \"place\": \"19 km S of Jobos, Puerto Rico\", \"time_utc\": \"2026-12-17 06:29 UTC\", \"tsunami\": false, \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541718\"}, {\"id\": \"pr71541693\", \"mag\": 3.4, \"place\": \"8 km N of Levittown, Puerto Rico\", \"time_utc\": \"2026-12-16 21:00 UTC\", \"tsunami\": false, \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541693\"}, {\"id\": \"pr71541653\", \"mag\": 2.51, \"place\": \"2 km WSW of Gu\\u00e1nica, Puerto Rico\", \"time_utc\": \"2026-12-16 06:19 UTC\", \"tsunami\": false, \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541653\"}]",
+        "coqui.result_chars": 1026,
+        "coqui.note": "5 sismos resumidos"
+      },
+      "status": "ok",
+      "start_offset_ms": 53.23,
+      "duration_ms": 583.31
+    },
+    {
+      "id": "138ce0f28a634a72",
+      "parent_id": "ab15de061700424b",
+      "name": "chat coqui-planner-1",
+      "op": "gen_ai.chat",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "coqui-planner-1",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are El Coqu\\u00ed Avisador, a Puerto Rico hazard-watch agent. Check USGS earthquakes and NWS alerts, dedupe against state, and compose a short Spanish brief. Never claim early warning.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\u00bfTembl\\u00f3 en Puerto Rico? Revisa sismos USGS y alertas NWS y dame el resumen de hoy.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"id\\\": \\\"pr71541758\\\", \\\"mag\\\": 3.08, \\\"place\\\": \\\"2 km SW of Fuig, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 07:34 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541758\\\"}, {\\\"id\\\": \\\"pr71541748\\\", \\\"mag\\\": 2.94, \\\"place\\\": \\\"7 km ESE of La Parguera, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 05:01 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541748\\\"}, {\\\"id\\\": \\\"pr71541718\\\", \\\"mag\\\": 2.56, \\\"place\\\": \\\"19 km S of Jobos, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-17 06:29 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541718\\\"}, {\\\"id\\\": \\\"pr71541693\\\", \\\"mag\\\": 3.4, \\\"place\\\": \\\"8 km N of Levittown, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 21:00 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541693\\\"}, {\\\"id\\\": \\\"pr71541653\\\", \\\"mag\\\": 2.51, \\\"place\\\": \\\"2 km WSW of Gu\\\\u00e1nica, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 06:19 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541653\\\"}]\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Tool fetch_usgs_quakes returned.\"}]}]",
+        "gen_ai.tool.definitions": "[{\"name\": \"fetch_usgs_quakes\", \"description\": \"USGS M>=2.5 quakes, PR box, 7 days\", \"parameters\": {\"days\": \"int\", \"min_magnitude\": \"float\"}}, {\"name\": \"fetch_nws_alerts\", \"description\": \"Active NWS alerts for Puerto Rico\", \"parameters\": {}}, {\"name\": \"dedupe_against_state\", \"description\": \"Split items into new vs already seen\", \"parameters\": {\"items\": \"list\"}}, {\"name\": \"compose_brief\", \"description\": \"Compose the Spanish morning brief\", \"parameters\": {\"quakes\": \"list\", \"alerts\": \"list\", \"new_count\": \"int\"}}]",
+        "gen_ai.response.id": "chatcmpl-e99ce8957110",
+        "gen_ai.response.model": "coqui-planner-1",
+        "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+        "gen_ai.usage.input_tokens": 394,
+        "gen_ai.usage.output_tokens": 31,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\": \\\"tool_call\\\", \\\"tool\\\": \\\"fetch_nws_alerts\\\", \\\"arguments\\\": {}, \\\"reasoning\\\": \\\"Quakes summarized. Now checking NWS alerts.\\\"}\"}]}]"
+      },
+      "status": "ok",
+      "start_offset_ms": 636.66,
+      "duration_ms": 50.57
+    },
+    {
+      "id": "1bfb3dd862ec432c",
+      "parent_id": "ab15de061700424b",
+      "name": "execute_tool fetch_nws_alerts",
+      "op": "gen_ai.execute_tool",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_nws_alerts",
+        "gen_ai.tool.description": "Active NWS alerts for Puerto Rico",
+        "gen_ai.tool.call.arguments": "{}",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "error.type": "timeout",
+        "sentry.status.message": "api.weather.gov did not respond within 10s (simulated)",
+        "gen_ai.tool.call.result": "ERROR timeout: api.weather.gov did not respond within 10s (simulated)",
+        "coqui.result_chars": 0
+      },
+      "status": "error",
+      "start_offset_ms": 687.3,
+      "duration_ms": 0.23
+    },
+    {
+      "id": "a2a3388028564e93",
+      "parent_id": "ab15de061700424b",
+      "name": "execute_tool fetch_nws_alerts (retry)",
+      "op": "gen_ai.execute_tool",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_nws_alerts",
+        "gen_ai.tool.call.arguments": "{}",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "coqui.retry_of": "fetch_nws_alerts",
+        "gen_ai.tool.call.result": "[{\"id\": \"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.1\", \"event\": \"Coastal Flood Advisory\", \"severity\": \"Minor\", \"headline\": \"Coastal Flood Advisory issued December 18 at 10:15AM AST until December 19 at 6:00AM AST by NWS San Juan PR\", \"expires\": \"2026-12-18T18:15:00-04:00\"}, {\"id\": \"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.2\", \"event\": \"High Surf Advisory\", \"severity\": \"Minor\", \"headline\": \"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\", \"expires\": \"2026-12-18T18:15:00-04:00\"}, {\"id\": \"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.005.1\", \"event\": \"Rip Current Statement\", \"severity\": \"Moderate\", \"headline\": \"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\", \"expires\": \"2026-12-18T18:15:00-04:00\"}, {\"id\": \"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.002.1\", \"event\": \"High Surf Advisory\", \"severity\": \"Minor\", \"headline\": \"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\", \"expires\": \"2026-12-18T18:15:00-04:00\"}, {\"id\": \"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.004.1\", \"event\": \"Rip Current Statement\", \"severity\": \"Moderate\", \"headline\": \"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\", \"expires\": \"2026-12-18T18:15:00-04:00\"}]",
+        "coqui.result_chars": 1486
+      },
+      "status": "ok",
+      "start_offset_ms": 987.89,
+      "duration_ms": 1835.52
+    },
+    {
+      "id": "a883345f52514476",
+      "parent_id": "ab15de061700424b",
+      "name": "chat coqui-planner-1",
+      "op": "gen_ai.chat",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "coqui-planner-1",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are El Coqu\\u00ed Avisador, a Puerto Rico hazard-watch agent. Check USGS earthquakes and NWS alerts, dedupe against state, and compose a short Spanish brief. Never claim early warning.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\u00bfTembl\\u00f3 en Puerto Rico? Revisa sismos USGS y alertas NWS y dame el resumen de hoy.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"id\\\": \\\"pr71541758\\\", \\\"mag\\\": 3.08, \\\"place\\\": \\\"2 km SW of Fuig, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 07:34 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541758\\\"}, {\\\"id\\\": \\\"pr71541748\\\", \\\"mag\\\": 2.94, \\\"place\\\": \\\"7 km ESE of La Parguera, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 05:01 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541748\\\"}, {\\\"id\\\": \\\"pr71541718\\\", \\\"mag\\\": 2.56, \\\"place\\\": \\\"19 km S of Jobos, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-17 06:29 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541718\\\"}, {\\\"id\\\": \\\"pr71541693\\\", \\\"mag\\\": 3.4, \\\"place\\\": \\\"8 km N of Levittown, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 21:00 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541693\\\"}, {\\\"id\\\": \\\"pr71541653\\\", \\\"mag\\\": 2.51, \\\"place\\\": \\\"2 km WSW of Gu\\\\u00e1nica, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 06:19 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541653\\\"}]\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Tool fetch_usgs_quakes returned.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"ERROR timeout: api.weather.gov did not respond within 10s (simulated). Retry.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.1\\\", \\\"event\\\": \\\"Coastal Flood Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"Coastal Flood Advisory issued December 18 at 10:15AM AST until December 19 at 6:00AM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.2\\\", \\\"event\\\": \\\"High Surf Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.005.1\\\", \\\"event\\\": \\\"Rip Current Statement\\\", \\\"severity\\\": \\\"Moderate\\\", \\\"headline\\\": \\\"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.002.1\\\", \\\"event\\\": \\\"High Surf Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.004.1\\\", \\\"event\\\": \\\"Rip Current Statement\\\", \\\"severity\\\": \\\"Moderate\\\", \\\"headline\\\": \\\"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}]\"}]}]",
+        "gen_ai.tool.definitions": "[{\"name\": \"fetch_usgs_quakes\", \"description\": \"USGS M>=2.5 quakes, PR box, 7 days\", \"parameters\": {\"days\": \"int\", \"min_magnitude\": \"float\"}}, {\"name\": \"fetch_nws_alerts\", \"description\": \"Active NWS alerts for Puerto Rico\", \"parameters\": {}}, {\"name\": \"dedupe_against_state\", \"description\": \"Split items into new vs already seen\", \"parameters\": {\"items\": \"list\"}}, {\"name\": \"compose_brief\", \"description\": \"Compose the Spanish morning brief\", \"parameters\": {\"quakes\": \"list\", \"alerts\": \"list\", \"new_count\": \"int\"}}]",
+        "gen_ai.response.id": "chatcmpl-21774b58d021",
+        "gen_ai.response.model": "coqui-planner-1",
+        "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+        "gen_ai.usage.input_tokens": 826,
+        "gen_ai.usage.output_tokens": 40,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\": \\\"tool_call\\\", \\\"tool\\\": \\\"dedupe_against_state\\\", \\\"arguments\\\": {\\\"items\\\": \\\"quakes+alerts\\\"}, \\\"reasoning\\\": \\\"Both feeds in. Deduping against yesterday's state.\\\"}\"}]}]"
+      },
+      "status": "ok",
+      "start_offset_ms": 2823.74,
+      "duration_ms": 50.83
+    },
+    {
+      "id": "dbda3c93ea624646",
+      "parent_id": "ab15de061700424b",
+      "name": "execute_tool dedupe_against_state",
+      "op": "gen_ai.execute_tool",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "dedupe_against_state",
+        "gen_ai.tool.description": "Split items into new vs already seen",
+        "gen_ai.tool.call.arguments": "{\"items\": \"quakes+alerts\"}",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.tool.call.result": "{\"new\": 10, \"already_seen\": 0}",
+        "coqui.result_chars": 30,
+        "coqui.note": "10 nuevos, 0 ya vistos"
+      },
+      "status": "ok",
+      "start_offset_ms": 2874.35,
+      "duration_ms": 0.64
+    },
+    {
+      "id": "98c3011c402742b2",
+      "parent_id": "ab15de061700424b",
+      "name": "chat coqui-planner-1",
+      "op": "gen_ai.chat",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "coqui-planner-1",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are El Coqu\\u00ed Avisador, a Puerto Rico hazard-watch agent. Check USGS earthquakes and NWS alerts, dedupe against state, and compose a short Spanish brief. Never claim early warning.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\u00bfTembl\\u00f3 en Puerto Rico? Revisa sismos USGS y alertas NWS y dame el resumen de hoy.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"id\\\": \\\"pr71541758\\\", \\\"mag\\\": 3.08, \\\"place\\\": \\\"2 km SW of Fuig, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 07:34 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541758\\\"}, {\\\"id\\\": \\\"pr71541748\\\", \\\"mag\\\": 2.94, \\\"place\\\": \\\"7 km ESE of La Parguera, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 05:01 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541748\\\"}, {\\\"id\\\": \\\"pr71541718\\\", \\\"mag\\\": 2.56, \\\"place\\\": \\\"19 km S of Jobos, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-17 06:29 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541718\\\"}, {\\\"id\\\": \\\"pr71541693\\\", \\\"mag\\\": 3.4, \\\"place\\\": \\\"8 km N of Levittown, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 21:00 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541693\\\"}, {\\\"id\\\": \\\"pr71541653\\\", \\\"mag\\\": 2.51, \\\"place\\\": \\\"2 km WSW of Gu\\\\u00e1nica, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 06:19 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541653\\\"}]\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Tool fetch_usgs_quakes returned.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"ERROR timeout: api.weather.gov did not respond within 10s (simulated). Retry.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.1\\\", \\\"event\\\": \\\"Coastal Flood Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"Coastal Flood Advisory issued December 18 at 10:15AM AST until December 19 at 6:00AM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.2\\\", \\\"event\\\": \\\"High Surf Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.005.1\\\", \\\"event\\\": \\\"Rip Current Statement\\\", \\\"severity\\\": \\\"Moderate\\\", \\\"headline\\\": \\\"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.002.1\\\", \\\"event\\\": \\\"High Surf Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.004.1\\\", \\\"event\\\": \\\"Rip Current Statement\\\", \\\"severity\\\": \\\"Moderate\\\", \\\"headline\\\": \\\"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}]\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"new\\\": 10, \\\"already_seen\\\": 0}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Tool dedupe_against_state returned.\"}]}]",
+        "gen_ai.tool.definitions": "[{\"name\": \"fetch_usgs_quakes\", \"description\": \"USGS M>=2.5 quakes, PR box, 7 days\", \"parameters\": {\"days\": \"int\", \"min_magnitude\": \"float\"}}, {\"name\": \"fetch_nws_alerts\", \"description\": \"Active NWS alerts for Puerto Rico\", \"parameters\": {}}, {\"name\": \"dedupe_against_state\", \"description\": \"Split items into new vs already seen\", \"parameters\": {\"items\": \"list\"}}, {\"name\": \"compose_brief\", \"description\": \"Compose the Spanish morning brief\", \"parameters\": {\"quakes\": \"list\", \"alerts\": \"list\", \"new_count\": \"int\"}}]",
+        "gen_ai.response.id": "chatcmpl-b6a083ddaf17",
+        "gen_ai.response.model": "coqui-planner-1",
+        "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+        "gen_ai.usage.input_tokens": 861,
+        "gen_ai.usage.output_tokens": 34,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\": \\\"tool_call\\\", \\\"tool\\\": \\\"compose_brief\\\", \\\"arguments\\\": {\\\"new_count\\\": 10}, \\\"reasoning\\\": \\\"Only new items matter. Composing the brief.\\\"}\"}]}]"
+      },
+      "status": "ok",
+      "start_offset_ms": 2875.06,
+      "duration_ms": 50.58
+    },
+    {
+      "id": "ae9cb8840b8a4c7f",
+      "parent_id": "ab15de061700424b",
+      "name": "execute_tool compose_brief",
+      "op": "gen_ai.execute_tool",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "compose_brief",
+        "gen_ai.tool.description": "Compose the Spanish morning brief",
+        "gen_ai.tool.call.arguments": "{\"new_count\": 10}",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.tool.call.result": "🐸 El Coquí Avisador — resumen de Puerto Rico\n\n🌎 5 sismos M≥2.5 en 7 días. El mayor: M3.4 — 8 km N of Levittown, Puerto Rico (2026-12-16 21:00 UTC).\n   • M3.08 2 km SW of Fuig, Puerto Rico\n   • M2.94 7 km ESE of La Parguera, Puerto Rico\n   • M2.56 19 km S of Jobos, Puerto Rico\n⛈️ 5 alerta(s) NWS activa(s):\n   • Coastal Flood Advisory (Minor)\n   • High Surf Advisory (Minor)\n   • Rip Current Statement (Moderate)\n🆕 10 novedad(es) desde la última corrida.\nInfo oficial: USGS / NWS. Esto es informativo, no alerta temprana.",
+        "coqui.result_chars": 521,
+        "coqui.note": "resumen compuesto"
+      },
+      "status": "ok",
+      "start_offset_ms": 2925.71,
+      "duration_ms": 0.19
+    },
+    {
+      "id": "6c7640dedb37481c",
+      "parent_id": "ab15de061700424b",
+      "name": "chat coqui-planner-1",
+      "op": "gen_ai.chat",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "coqui-planner-1",
+        "gen_ai.conversation.id": "coqui-fixed-eca26146",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are El Coqu\\u00ed Avisador, a Puerto Rico hazard-watch agent. Check USGS earthquakes and NWS alerts, dedupe against state, and compose a short Spanish brief. Never claim early warning.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\\u00bfTembl\\u00f3 en Puerto Rico? Revisa sismos USGS y alertas NWS y dame el resumen de hoy.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"id\\\": \\\"pr71541758\\\", \\\"mag\\\": 3.08, \\\"place\\\": \\\"2 km SW of Fuig, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 07:34 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541758\\\"}, {\\\"id\\\": \\\"pr71541748\\\", \\\"mag\\\": 2.94, \\\"place\\\": \\\"7 km ESE of La Parguera, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-18 05:01 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541748\\\"}, {\\\"id\\\": \\\"pr71541718\\\", \\\"mag\\\": 2.56, \\\"place\\\": \\\"19 km S of Jobos, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-17 06:29 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541718\\\"}, {\\\"id\\\": \\\"pr71541693\\\", \\\"mag\\\": 3.4, \\\"place\\\": \\\"8 km N of Levittown, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 21:00 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541693\\\"}, {\\\"id\\\": \\\"pr71541653\\\", \\\"mag\\\": 2.51, \\\"place\\\": \\\"2 km WSW of Gu\\\\u00e1nica, Puerto Rico\\\", \\\"time_utc\\\": \\\"2026-12-16 06:19 UTC\\\", \\\"tsunami\\\": false, \\\"url\\\": \\\"https://earthquake.usgs.gov/earthquakes/eventpage/pr71541653\\\"}]\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Tool fetch_usgs_quakes returned.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"ERROR timeout: api.weather.gov did not respond within 10s (simulated). Retry.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.1\\\", \\\"event\\\": \\\"Coastal Flood Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"Coastal Flood Advisory issued December 18 at 10:15AM AST until December 19 at 6:00AM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.001.2\\\", \\\"event\\\": \\\"High Surf Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.005.1\\\", \\\"event\\\": \\\"Rip Current Statement\\\", \\\"severity\\\": \\\"Moderate\\\", \\\"headline\\\": \\\"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.002.1\\\", \\\"event\\\": \\\"High Surf Advisory\\\", \\\"severity\\\": \\\"Minor\\\", \\\"headline\\\": \\\"High Surf Advisory issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}, {\\\"id\\\": \\\"urn:oid:2.49.0.1.840.0.18d627dbe75aa1e90633d8da3edb1d2193209255.004.1\\\", \\\"event\\\": \\\"Rip Current Statement\\\", \\\"severity\\\": \\\"Moderate\\\", \\\"headline\\\": \\\"Rip Current Statement issued December 18 at 10:15AM AST until December 19 at 6:00PM AST by NWS San Juan PR\\\", \\\"expires\\\": \\\"2026-12-18T18:15:00-04:00\\\"}]\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"new\\\": 10, \\\"already_seen\\\": 0}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Tool dedupe_against_state returned.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"\\ud83d\\udc38 El Coqu\\u00ed Avisador \\u2014 resumen de Puerto Rico\\n\\n\\ud83c\\udf0e 5 sismos M\\u22652.5 en 7 d\\u00edas. El mayor: M3.4 \\u2014 8 km N of Levittown, Puerto Rico (2026-12-16 21:00 UTC).\\n   \\u2022 M3.08 2 km SW of Fuig, Puerto Rico\\n   \\u2022 M2.94 7 km ESE of La Parguera, Puerto Rico\\n   \\u2022 M2.56 19 km S of Jobos, Puerto Rico\\n\\u26c8\\ufe0f 5 alerta(s) NWS activa(s):\\n   \\u2022 Coastal Flood Advisory (Minor)\\n   \\u2022 High Surf Advisory (Minor)\\n   \\u2022 Rip Current Statement (Moderate)\\n\\ud83c\\udd95 10 novedad(es) desde la \\u00faltima corrida.\\nInfo oficial: USGS / NWS. Esto es informativo, no alerta temprana.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Tool compose_brief returned.\"}]}]",
+        "gen_ai.tool.definitions": "[{\"name\": \"fetch_usgs_quakes\", \"description\": \"USGS M>=2.5 quakes, PR box, 7 days\", \"parameters\": {\"days\": \"int\", \"min_magnitude\": \"float\"}}, {\"name\": \"fetch_nws_alerts\", \"description\": \"Active NWS alerts for Puerto Rico\", \"parameters\": {}}, {\"name\": \"dedupe_against_state\", \"description\": \"Split items into new vs already seen\", \"parameters\": {\"items\": \"list\"}}, {\"name\": \"compose_brief\", \"description\": \"Compose the Spanish morning brief\", \"parameters\": {\"quakes\": \"list\", \"alerts\": \"list\", \"new_count\": \"int\"}}]",
+        "gen_ai.response.id": "chatcmpl-edb443cd22b8",
+        "gen_ai.response.model": "coqui-planner-1",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "gen_ai.usage.input_tokens": 1045,
+        "gen_ai.usage.output_tokens": 15,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"type\\\": \\\"final\\\", \\\"text\\\": \\\"Brief delivered. \\\\u00a1Coqu\\\\u00ed!\\\"}\"}]}]"
+      },
+      "status": "ok",
+      "start_offset_ms": 2925.95,
+      "duration_ms": 50.37
+    }
+  ],
+  "sentry_trace_url": "https://eduardo-zl.sentry.io/explore/traces/trace/coqui-avisador-agent/03b5dd1f7b774794a1e96935690b1e12/"
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🐸 El Coquí Avisador × Sentry Agent Tracing</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif;background:#04140f;color:#e8fff5;
+  background-image:radial-gradient(900px 500px at 80% -10%,#0b3d2a,transparent),
+  radial-gradient(700px 400px at 0% 110%,#07304a,transparent)}
+ header{text-align:center;padding:2.5rem 1rem 1rem}
+ h1{font-size:2.2rem;margin:.2rem} .sub{color:#9fe8c9;max-width:760px;margin:auto}
+ .hero{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.5rem}
+ .hero div{background:#0a2a1e;border:1px solid #2ee6a855;border-radius:16px;
+  padding:1rem 1.4rem;text-align:center} .hero b{font-size:1.8rem;color:#2ee6a8}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+  gap:1.2rem;padding:1rem;max-width:1400px;margin:auto}
+ .card{background:#071f16;border:1px solid #ffffff22;border-radius:18px;padding:1.2rem}
+ .card.naive{border-color:#ff5d7366} .card.fixed{border-color:#2ee6a866}
+ .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+ .metrics div{background:#ffffff0d;border-radius:12px;padding:.6rem;text-align:center}
+ .metrics b{display:block;font-size:1.25rem} .metrics span{color:#9fe8c9;font-size:.78rem}
+ .span{margin:.45rem 0} .sname{font-weight:600;font-size:.9rem}
+ .sdetail{color:#ffd166;font-size:.8rem;margin-left:.5rem}
+ .sdur{float:right;color:#9fe8c9;font-size:.8rem}
+ .track{position:relative;height:10px;background:#ffffff14;border-radius:5px;margin-top:3px}
+ .bar{position:absolute;height:10px;border-radius:5px}
+ pre{white-space:pre-wrap;background:#04140f;border-radius:12px;padding:1rem}
+ .msg{margin:.4rem 0;padding:.5rem .7rem;border-radius:10px;background:#ffffff0d;font-size:.9rem}
+ .msg.tool{background:#4cc9f01f} a{color:#4cc9f0} .muted{color:#9fe8c9;font-size:.85rem}
+ footer{text-align:center;color:#9fe8c9;padding:2rem;font-size:.85rem}
+</style></head><body>
+<header>
+ <div style="font-size:3rem">🐸</div>
+ <h1>El Coquí Avisador × Sentry Agent Tracing</h1>
+ <p class="sub">Un agente que vigila sismos USGS y alertas NWS de Puerto Rico.
+ La v1 funcionaba… y quemaba tokens en silencio. Los traces lo delataron.</p>
+ <div class="hero">
+  <div><b>15,368</b><br>tokens v1 (naive)</div>
+  <div><b>3,213</b><br>tokens fixed</div>
+  <div><b>−79.1%</b><br>desperdicio eliminado</div>
+ </div>
+</header>
+<main class="grid">
+ 
+<section class="card naive">
+  <h2>😬 v1 naive — lo que los traces encontraron</h2>
+  <div class="metrics">
+    <div><b>15,368</b><span>input tokens</span></div>
+    <div><b>5</b><span>model calls</span></div>
+    <div><b>4</b><span>tool calls</span></div>
+    <div><b>3×</b><span>USGS fetches</span></div>
+    <div><b>1</b><span>tool errors</span></div>
+    <div><b>2,908.4 ms</b><span>total</span></div>
+  </div>
+  <h3>Trace waterfall <small>(mismo árbol que recibe Sentry)</small></h3>
+  <div class="span" style="padding-left:0px"><span class="sname">invoke_agent CoquiAvisadorAgent</span><span class="sdetail"></span><span class="sdur">2908.29 ms</span><div class="track"><div class="bar" style="left:0.00%;width:100.00%;background:#2ee6a8"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 87 tok · out 40 tok</span><span class="sdur">51.39 ms</span><div class="track"><div class="bar" style="left:0.01%;width:1.77%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool fetch_usgs_quakes</span><span class="sdetail">7530 chars</span><span class="sdur">940.8 ms</span><div class="track"><div class="bar" style="left:1.77%;width:32.35%;background:#4cc9f0"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 2,215 tok · out 30 tok</span><span class="sdur">50.58 ms</span><div class="track"><div class="bar" style="left:34.13%;width:1.74%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool fetch_nws_alerts</span><span class="sdetail">0 chars · ⚠️ timeout</span><span class="sdur">0.17 ms</span><div class="track"><div class="bar" style="left:35.87%;width:0.60%;background:#ff5d73"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 2,227 tok · out 40 tok</span><span class="sdur">50.65 ms</span><div class="track"><div class="bar" style="left:35.88%;width:1.74%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool fetch_usgs_quakes</span><span class="sdetail">7530 chars</span><span class="sdur">1157.85 ms</span><div class="track"><div class="bar" style="left:37.62%;width:39.81%;background:#4cc9f0"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 4,355 tok · out 40 tok</span><span class="sdur">50.69 ms</span><div class="track"><div class="bar" style="left:77.44%;width:1.74%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool fetch_usgs_quakes</span><span class="sdetail">7530 chars</span><span class="sdur">553.44 ms</span><div class="track"><div class="bar" style="left:79.18%;width:19.03%;background:#4cc9f0"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 6,484 tok · out 17 tok</span><span class="sdur">50.67 ms</span><div class="track"><div class="bar" style="left:98.22%;width:1.74%;background:#ffd166"></div></div></div>
+  <p><a href="https://eduardo-zl.sentry.io/explore/traces/trace/coqui-avisador-agent/03b5dd1f7b774794a1e96935690b1e12/">Ver trace en Sentry ↗</a></p>
+  <details><summary>Conversación del agente</summary><div class="msg assistant"><b>assistant</b> I need the latest earthquakes for Puerto Rico.</div>
+<div class="msg tool"><b>tool</b> 5 sismos (GeoJSON crudo: 7,530 chars)</div>
+<div class="msg assistant"><b>assistant</b> Quakes loaded. Now checking NWS alerts.</div>
+<div class="msg tool"><b>tool</b> ⚠️ api.weather.gov did not respond within 10s (simulated) — v1 lo ignora</div>
+<div class="msg assistant"><b>assistant</b> Let me re-check USGS to be sure nothing changed.</div>
+<div class="msg tool"><b>tool</b> 5 sismos (GeoJSON crudo: 7,530 chars)</div>
+<div class="msg assistant"><b>assistant</b> Let me re-check USGS to be sure nothing changed.</div>
+<div class="msg tool"><b>tool</b> 5 sismos (GeoJSON crudo: 7,530 chars)</div>
+<div class="msg assistant"><b>assistant</b> Brief composed from the data in context.</div></details>
+  <h3>Brief entregado</h3>
+  <pre>🐸 El Coquí Avisador — resumen de Puerto Rico
+
+🌎 5 sismos M≥2.5 en 7 días. El mayor: M3.4 — 8 km N of Levittown, Puerto Rico (2026-12-16 21:00 UTC).
+   • M3.08 2 km SW of Fuig, Puerto Rico
+   • M2.94 7 km ESE of La Parguera, Puerto Rico
+   • M2.56 19 km S of Jobos, Puerto Rico
+⛈️ Sin alertas NWS activas.
+🆕 5 novedad(es) desde la última corrida.
+Info oficial: USGS / NWS. Esto es informativo, no alerta temprana.</pre>
+</section>
+ 
+<section class="card fixed">
+  <h2>✅ fixed — fetch una vez, resumen, dedupe, retry</h2>
+  <div class="metrics">
+    <div><b>3,213</b><span>input tokens</span></div>
+    <div><b>5</b><span>model calls</span></div>
+    <div><b>5</b><span>tool calls</span></div>
+    <div><b>1×</b><span>USGS fetches</span></div>
+    <div><b>1</b><span>tool errors</span></div>
+    <div><b>2,976.9 ms</b><span>total</span></div>
+  </div>
+  <h3>Trace waterfall <small>(mismo árbol que recibe Sentry)</small></h3>
+  <div class="span" style="padding-left:0px"><span class="sname">invoke_agent CoquiAvisadorAgent</span><span class="sdetail"></span><span class="sdur">2976.83 ms</span><div class="track"><div class="bar" style="left:0.00%;width:100.00%;background:#2ee6a8"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 87 tok · out 40 tok</span><span class="sdur">50.57 ms</span><div class="track"><div class="bar" style="left:0.09%;width:1.70%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool fetch_usgs_quakes</span><span class="sdetail">1026 chars</span><span class="sdur">583.31 ms</span><div class="track"><div class="bar" style="left:1.79%;width:19.60%;background:#4cc9f0"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 394 tok · out 31 tok</span><span class="sdur">50.57 ms</span><div class="track"><div class="bar" style="left:21.39%;width:1.70%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool fetch_nws_alerts</span><span class="sdetail">0 chars · ⚠️ timeout</span><span class="sdur">0.23 ms</span><div class="track"><div class="bar" style="left:23.09%;width:0.60%;background:#ff5d73"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool fetch_nws_alerts (retry)</span><span class="sdetail">1486 chars</span><span class="sdur">1835.52 ms</span><div class="track"><div class="bar" style="left:33.19%;width:61.66%;background:#4cc9f0"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 826 tok · out 40 tok</span><span class="sdur">50.83 ms</span><div class="track"><div class="bar" style="left:94.86%;width:1.71%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool dedupe_against_state</span><span class="sdetail">30 chars</span><span class="sdur">0.64 ms</span><div class="track"><div class="bar" style="left:96.56%;width:0.60%;background:#4cc9f0"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 861 tok · out 34 tok</span><span class="sdur">50.58 ms</span><div class="track"><div class="bar" style="left:96.58%;width:1.70%;background:#ffd166"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">execute_tool compose_brief</span><span class="sdetail">521 chars</span><span class="sdur">0.19 ms</span><div class="track"><div class="bar" style="left:98.28%;width:0.60%;background:#4cc9f0"></div></div></div>
+<div class="span" style="padding-left:22px"><span class="sname">chat coqui-planner-1</span><span class="sdetail">in 1,045 tok · out 15 tok</span><span class="sdur">50.37 ms</span><div class="track"><div class="bar" style="left:98.29%;width:1.69%;background:#ffd166"></div></div></div>
+  <p><a href="https://eduardo-zl.sentry.io/explore/traces/trace/coqui-avisador-agent/03b5dd1f7b774794a1e96935690b1e12/">Ver trace en Sentry ↗</a></p>
+  <details><summary>Conversación del agente</summary><div class="msg assistant"><b>assistant</b> I need the latest earthquakes for Puerto Rico.</div>
+<div class="msg tool"><b>tool</b> 5 sismos resumidos</div>
+<div class="msg assistant"><b>assistant</b> Quakes summarized. Now checking NWS alerts.</div>
+<div class="msg tool"><b>tool</b> ⚠️ api.weather.gov did not respond within 10s (simulated) — reintentando…</div>
+<div class="msg tool"><b>tool</b> ✅ retry OK: 5 alerta(s)</div>
+<div class="msg assistant"><b>assistant</b> Both feeds in. Deduping against yesterday&#x27;s state.</div>
+<div class="msg tool"><b>tool</b> 10 nuevos, 0 ya vistos</div>
+<div class="msg assistant"><b>assistant</b> Only new items matter. Composing the brief.</div>
+<div class="msg tool"><b>tool</b> resumen compuesto</div>
+<div class="msg assistant"><b>assistant</b> Brief delivered. ¡Coquí!</div></details>
+  <h3>Brief entregado</h3>
+  <pre>🐸 El Coquí Avisador — resumen de Puerto Rico
+
+🌎 5 sismos M≥2.5 en 7 días. El mayor: M3.4 — 8 km N of Levittown, Puerto Rico (2026-12-16 21:00 UTC).
+   • M3.08 2 km SW of Fuig, Puerto Rico
+   • M2.94 7 km ESE of La Parguera, Puerto Rico
+   • M2.56 19 km S of Jobos, Puerto Rico
+⛈️ 5 alerta(s) NWS activa(s):
+   • Coastal Flood Advisory (Minor)
+   • High Surf Advisory (Minor)
+   • Rip Current Statement (Moderate)
+🆕 10 novedad(es) desde la última corrida.
+Info oficial: USGS / NWS. Esto es informativo, no alerta temprana.</pre>
+</section>
+</main>
+<footer>Datos reales USGS/NWS · planner local sin API paga · spans gen_ai.* vía sentry-sdk ·
+Informativo, no alerta temprana. ¡Coquí!</footer>
+</body></html>
